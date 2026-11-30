@@ -255,7 +255,7 @@ void UFNIPlayerManagementSubsystem::PrepareLocalPlayersForCharacterSelect()
             FString ErrorMessage;
 
             LocalPlayer = GameInstanceRef->CreateLocalPlayer(
-                ControllerID,
+                -1,
                 ErrorMessage,
                 true
             );
