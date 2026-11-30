@@ -271,6 +271,10 @@
     </ClCompile>
     <ClInclude Include="..\..\Source\FriendsNotIncluded\FNIPlayerManagementSubsystem.h"/>
     <ClInclude Include="..\..\Source\FriendsNotIncluded\FNIPlayerSlotData.h"/>
+    <ClCompile Include="..\..\Source\FriendsNotIncluded\FNIShopInventorySubsystem.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\FriendsNotIncluded\FNIShopInventorySubsystem.h"/>
     <None Include="..\..\Source\FriendsNotIncluded\FriendsNotIncluded.Build.cs"/>
     <ClCompile Include="..\..\Source\FriendsNotIncluded\FriendsNotIncluded.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories)</AdditionalIncludeDirectories>

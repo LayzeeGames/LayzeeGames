@@ -269,6 +269,12 @@ void UFNIPlayerManagementSubsystem::PrepareLocalPlayersForCharacterSelect()
 
                 continue;
             }
+
+            UE_LOG(LogTemp, Warning,
+                TEXT("Prepared player | Requested slot: %d | Actual controller ID: %d | LocalPlayer: %s"),
+                ControllerID,
+                LocalPlayer->GetControllerId(),
+                *GetNameSafe(LocalPlayer));
         }
 
         if (!IsValid(LocalPlayer))

@@ -54,6 +54,12 @@
     <ClInclude Include="..\..\Source\FriendsNotIncluded\FNIPlayerSlotData.h">
       <Filter>Source\FriendsNotIncluded</Filter>
     </ClInclude>
+    <ClCompile Include="..\..\Source\FriendsNotIncluded\FNIShopInventorySubsystem.cpp">
+      <Filter>Source\FriendsNotIncluded</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\FriendsNotIncluded\FNIShopInventorySubsystem.h">
+      <Filter>Source\FriendsNotIncluded</Filter>
+    </ClInclude>
     <None Include="..\..\Source\FriendsNotIncluded\FriendsNotIncluded.Build.cs">
       <Filter>Source\FriendsNotIncluded</Filter>
     </None>
