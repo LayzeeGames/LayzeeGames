@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FriendsNotIncludedModuleRules")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Development")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+599494cad2d7ed0b6662f91e0aa4f5154346da03")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+029a182aa03d7292656dd9eae803ac7a7e707447")]
 [assembly: System.Reflection.AssemblyProductAttribute("FriendsNotIncludedModuleRules")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FriendsNotIncludedModuleRules")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
