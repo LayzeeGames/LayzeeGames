@@ -72,6 +72,13 @@ int32 UFNIPlayerManagementSubsystem::RegisterLocalPlayer(ULocalPlayer* InLocalPl
     {
         FNIPlayerSlotData& Slot = PlayerSlots[ExistingSlot];
 
+        UE_LOG(LogTemp, Warning,
+            TEXT("REGISTER DIAGNOSTIC | LocalPlayer: %s | Slot: %d | Connected BEFORE registration: %s"),
+            *GetNameSafe(InLocalPlayer),
+            ExistingSlot,
+            Slot.bIsConnected ? TEXT("YES") : TEXT("NO")
+        );
+
         //The player was prepared but hasn't joined yet
         if (!Slot.bIsConnected)
         {
@@ -80,7 +87,7 @@ int32 UFNIPlayerManagementSubsystem::RegisterLocalPlayer(ULocalPlayer* InLocalPl
             Slot.SelectedCharacterID = NAME_None;
 
             UE_LOG(LogTemp, Log,
-                TEXT("Prepared local player joined | Slot: %d"),
+                TEXT("Prepared localPlayer joined | Slot: %d"),
                 ExistingSlot);
 
             OnPlayerSlotsChanged.Broadcast();
@@ -88,9 +95,8 @@ int32 UFNIPlayerManagementSubsystem::RegisterLocalPlayer(ULocalPlayer* InLocalPl
         else
         {
             UE_LOG(LogTemp, Warning,
-                TEXT("Player already registered | Local player: %s | Address: %p | Slot: %d"),
+                TEXT("Duplicate Join Ignored | LocalPlayer: %s | Slot: %d | Connected: YES"),
                 *GetNameSafe(InLocalPlayer),
-                InLocalPlayer,
                 ExistingSlot);
         }
 
@@ -335,6 +341,13 @@ void UFNIPlayerManagementSubsystem::PrepareLocalPlayersForCharacterSelect()
                 ControllerID,
                 ControllerID);
         }
+
+        UE_LOG(LogTemp, Warning,
+            TEXT("Prepared Slot State | Slot: %d | Connected: %s | LocalPlayer: %s"),
+            ControllerID,
+            Slot.bIsConnected ? TEXT("YES") : TEXT("NO"),
+            *GetNameSafe(Slot.LocalPlayer)
+        );
     }
 
     OnPlayerSlotsChanged.Broadcast();

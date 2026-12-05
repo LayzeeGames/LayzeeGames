@@ -23,7 +23,7 @@ void EmptyLinkFunctionForGeneratedCodeFriendsNotIncluded_init() {}
 				SingletonFuncArray,
 				UE_ARRAY_COUNT(SingletonFuncArray),
 				PKG_CompiledIn | 0x00000000,
-				0xA608168F,
+				0xD19A68D1,
 				0xC688B36D,
 				METADATA_PARAMS(0, nullptr)
 			};
@@ -31,5 +31,5 @@ void EmptyLinkFunctionForGeneratedCodeFriendsNotIncluded_init() {}
 		}
 		return Z_Registration_Info_UPackage__Script_FriendsNotIncluded.OuterSingleton;
 	}
-	static FRegisterCompiledInInfo Z_CompiledInDeferPackage_UPackage__Script_FriendsNotIncluded(Z_Construct_UPackage__Script_FriendsNotIncluded, TEXT("/Script/FriendsNotIncluded"), Z_Registration_Info_UPackage__Script_FriendsNotIncluded, CONSTRUCT_RELOAD_VERSION_INFO(FPackageReloadVersionInfo, 0xA608168F, 0xC688B36D));
+	static FRegisterCompiledInInfo Z_CompiledInDeferPackage_UPackage__Script_FriendsNotIncluded(Z_Construct_UPackage__Script_FriendsNotIncluded, TEXT("/Script/FriendsNotIncluded"), Z_Registration_Info_UPackage__Script_FriendsNotIncluded, CONSTRUCT_RELOAD_VERSION_INFO(FPackageReloadVersionInfo, 0xD19A68D1, 0xC688B36D));
 PRAGMA_ENABLE_DEPRECATION_WARNINGS

@@ -23,6 +23,10 @@ class FRIENDSNOTINCLUDED_API UFNIGameInstance : public UGameInstance
 
 public:
 
+	// Initialises the local players for the game session
+	UFUNCTION(BlueprintCallable, Category = "Player Management")
+	void InitialiseLocalPlayers();
+
 
 	// Stores how many coins each player has, each index represents a player slot
 	UPROPERTY(BlueprintReadOnly, Category = "Player Coins")

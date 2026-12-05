@@ -82,17 +82,19 @@ bool UFNIGameViewportClient::InputKey(const FInputKeyEventArgs& EventArgs)
 		{
 			const int32 ExistingSlot = PlayerSubsystem->GetPlayerSlotForLocalPlayer(LocalPlayer);
 
-			if (ExistingSlot != INDEX_NONE)
-			{
-				UE_LOG(
-					LogTemp,
-					Log,
-					TEXT("Controller already joined player slot %d"),
-					ExistingSlot
-				);
+			FNIPlayerSlotData SlotData;
 
-				return Super::InputKey(EventArgs);
-			}
+			const bool bFoundSlot = ExistingSlot != INDEX_NONE && PlayerSubsystem->GetPlayerSlotData(ExistingSlot, SlotData);
+
+			UE_LOG(LogTemp, Warning,
+				TEXT("Join State | Controller: %d | LocalPlayer: %s | Slot: %d | Found: %s | Connected: %s | Reserved LocalPlayer: %s"),
+				EventArgs.ControllerId,
+				*GetNameSafe(LocalPlayer),
+				ExistingSlot,
+				bFoundSlot ? TEXT("YES") : TEXT("NO"),
+				(bFoundSlot && SlotData.bIsConnected) ? TEXT("YES") : TEXT("NO"),
+				bFoundSlot ? *GetNameSafe(SlotData.LocalPlayer) : TEXT("NONE")
+			);
 
 			// Register the existing local player
 			const int32 PlayerSlot = PlayerSubsystem->RegisterLocalPlayer(LocalPlayer);
