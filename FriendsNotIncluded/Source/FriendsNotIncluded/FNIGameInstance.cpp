@@ -3,6 +3,7 @@
 
 
 #include "FNIGameInstance.h"
+#include "FNIPlayerManagementSubsystem.h"
 
 void UFNIGameInstance::Init()
 {
@@ -281,4 +282,18 @@ void UFNIGameInstance::SavePlayerBoardRotation(int32 PlayerSlot, FRotator NewRot
     PlayerBoardRotations[PlayerSlot] = NewRotation;
 }
 
+void UFNIGameInstance::InitialiseLocalPlayers()
+{
+    UFNIPlayerManagementSubsystem* PlayerSubsystem = GetSubsystem<UFNIPlayerManagementSubsystem>();
 
+    if (!IsValid(PlayerSubsystem))
+    {
+        UE_LOG(LogTemp, Error,
+            TEXT("Failed to initialise local players: Player Management Subsystem is invalid")
+        );
+
+        return;
+    }
+
+    PlayerSubsystem->PrepareLocalPlayersForCharacterSelect();
+}

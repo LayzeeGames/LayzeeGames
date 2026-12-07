@@ -7,6 +7,8 @@
 #include "FNIPlayerSlotData.h"
 #include "FNIPlayerManagementSubsystem.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerSlotsChanged);
+
 /**
  * 
  */
@@ -27,6 +29,10 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "Player Management")
 	TArray<FNIPlayerSlotData> PlayerSlots;
 
+	// Notifies listeners when player slot data changes
+	UPROPERTY(BlueprintAssignable, Category = "Player Management")
+	FOnPlayerSlotsChanged OnPlayerSlotsChanged;
+
 	// Returns info about specific player slot
 	UFUNCTION(BlueprintPure, Category = "Player Management")
 	bool GetPlayerSlotData(int32 PlayerSlot, FNIPlayerSlotData& OutData) const;
@@ -42,6 +48,9 @@ public:
 	// Creates Unreal Local Player and registers to available slot
 	UFUNCTION(BlueprintCallable, Category = "Player Management")
 	ULocalPlayer* CreateAndRegisterLocalPlayer(int32 ControllerID);
+
+	UFUNCTION(BlueprintCallable, Category = "Player Management")
+	void PrepareLocalPlayersForCharacterSelect();
 
 	// Registers a Unreal Local Player
 	int32 RegisterLocalPlayer(ULocalPlayer* InLocalPlayer);
