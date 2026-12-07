@@ -107,6 +107,54 @@ TArray<EFNIShopItem> UFNIShopInventorySubsystem::GetPlayerInventory(int32 Player
 }
 
 
+bool UFNIShopInventorySubsystem::ActivateLuckyShield(int32 PlayerSlot)
+{
+    // Make sure this is a valid player slot
+    if (PlayerSlot < 0 || PlayerSlot >= 4)
+    {
+        return false;
+    }
+
+    // Dont let a player activate a second shield while already protected
+    if (PlayersWithLuckyShield.Contains(PlayerSlot))
+    {
+        return false;
+    }
+
+    // Remove one lucky shiels from player inventory, if player doesnt own one then cant activate shield
+    if (!RemoveItem(PlayerSlot, EFNIShopItem::LuckyShield))
+    {
+        return false;
+    }
+
+    // The item was removed successfully, activate the protection
+    PlayersWithLuckyShield.Add(PlayerSlot);
+
+    return true;
+}
 
 
+bool UFNIShopInventorySubsystem::HasActiveLuckyShield(int32 PlayerSlot) const
+{
+    // Invalid players cannot have active protection
+    if (PlayerSlot < 0 || PlayerSlot >= 4)
+    {
+        return false;
+    }
 
+    //returns true if this player has an active shield
+    return PlayersWithLuckyShield.Contains(PlayerSlot);
+}
+
+
+bool UFNIShopInventorySubsystem::ConsumeLuckyShield(int32 PlayerSlot)
+{
+    // Make sure the player slot is valid
+    if (PlayerSlot < 0 || PlayerSlot >= 4)
+    {
+        return false;
+    }
+
+    // Remove the player's protection, remove returns how many entries were removed
+    return PlayersWithLuckyShield.Remove(PlayerSlot) > 0;
+}
