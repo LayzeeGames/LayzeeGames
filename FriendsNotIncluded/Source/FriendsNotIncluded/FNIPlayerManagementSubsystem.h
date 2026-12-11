@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Olamide Olaonipekun
 
 #pragma once
 
@@ -8,6 +8,8 @@
 #include "FNIPlayerManagementSubsystem.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerSlotsChanged);
+
+class APlayerController;
 
 /**
  * 
