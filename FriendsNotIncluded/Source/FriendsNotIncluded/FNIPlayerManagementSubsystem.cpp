@@ -352,3 +352,82 @@ void UFNIPlayerManagementSubsystem::PrepareLocalPlayersForCharacterSelect()
 
     OnPlayerSlotsChanged.Broadcast();
 }
+bool UFNIPlayerManagementSubsystem::IsCharacterTaken(FName CharacterID, int32 IgnoreSlot) const
+{
+    if (CharacterID.IsNone())
+    {
+        return false;
+    }
+
+    for (const FNIPlayerSlotData& Slot : PlayerSlots)
+    {
+        if (Slot.PlayerSlot != IgnoreSlot
+            && Slot.bIsConnected
+            && Slot.bIsReady
+            && Slot.SelectedCharacterID == CharacterID)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool UFNIPlayerManagementSubsystem::TryConfirmCharacter(int32 PlayerSlot, FName CharacterID)
+{
+    if (!PlayerSlots.IsValidIndex(PlayerSlot) || CharacterID.IsNone())
+    {
+        return false;
+    }
+
+    FNIPlayerSlotData& Slot = PlayerSlots[PlayerSlot];
+
+    if (!Slot.bIsConnected)
+    {
+        return false;
+    }
+
+    if (IsCharacterTaken(CharacterID, PlayerSlot))
+    {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Character %s is already taken | Rejected for slot %d"),
+            *CharacterID.ToString(), PlayerSlot);
+        return false;
+    }
+
+    Slot.SelectedCharacterID = CharacterID;
+    Slot.bIsReady = true;
+
+    OnPlayerSlotsChanged.Broadcast();
+    return true;
+}
+
+void UFNIPlayerManagementSubsystem::ClearConfirmedCharacter(int32 PlayerSlot)
+{
+    if (!PlayerSlots.IsValidIndex(PlayerSlot))
+    {
+        return;
+    }
+
+    FNIPlayerSlotData& Slot = PlayerSlots[PlayerSlot];
+
+    if (!Slot.bIsReady && Slot.SelectedCharacterID.IsNone())
+    {
+        return;
+    }
+
+    Slot.bIsReady = false;
+    Slot.SelectedCharacterID = NAME_None;
+
+    OnPlayerSlotsChanged.Broadcast();
+}
+
+int32 UFNIPlayerManagementSubsystem::GetPlayerSlotForController(APlayerController* Controller) const
+{
+    if (!IsValid(Controller))
+    {
+        return INDEX_NONE;
+    }
+
+    return GetPlayerSlotForLocalPlayer(Controller->GetLocalPlayer());
+}
