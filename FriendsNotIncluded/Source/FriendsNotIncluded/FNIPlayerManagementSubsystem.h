@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Olamide Olaonipekun
 
 #pragma once
 
@@ -8,6 +8,8 @@
 #include "FNIPlayerManagementSubsystem.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerSlotsChanged);
+
+class APlayerController;
 
 /**
  * 
@@ -60,4 +62,20 @@ public:
 
 	// Finds slot for Local Player
 	int32 GetPlayerSlotForLocalPlayer(const ULocalPlayer* InLocalPlayer) const;
+
+	// Returns true if ANOTHER connected player has already confirmed this character
+	UFUNCTION(BlueprintPure, Category = "Player Management")
+	bool IsCharacterTaken(FName CharacterID, int32 IgnoreSlot = -1) const;
+
+	// Confirms a character for a slot. Fails if the slot isn't connected or the character is taken
+	UFUNCTION(BlueprintCallable, Category = "Player Management")
+	bool TryConfirmCharacter(int32 PlayerSlot, FName CharacterID);
+
+	// Un-confirms a slot so the player can browse again
+	UFUNCTION(BlueprintCallable, Category = "Player Management")
+	void ClearConfirmedCharacter(int32 PlayerSlot);
+
+	// Blueprint-friendly version of GetPlayerSlotForLocalPlayer (-1 if none)
+	UFUNCTION(BlueprintPure, Category = "Player Management")
+	int32 GetPlayerSlotForController(APlayerController* Controller) const;
 };

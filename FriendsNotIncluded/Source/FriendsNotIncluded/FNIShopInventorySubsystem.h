@@ -54,6 +54,10 @@ public:
     UPROPERTY(BlueprintReadOnly, Category = "Shop Inventory") 
     TMap<int32, FFNIPlayerShopInventory> PlayerInventories;
 
+    // Keeps rack of which players have lucky shield, TSet only stores each different player slot once sothat they can't stack, persists between levels
+    UPROPERTY()
+    TSet<int32> PlayersWithLuckyShield;
+
     //checks to make sure that the player has room for another shop item, echa player can only carry max 2, return true if the is space, false if inventory is full
     UFUNCTION(BlueprintPure, Category = "Shop Inventory")
     bool HasInventorySpace(int32 PlayerSlot) const;
@@ -70,5 +74,15 @@ public:
     UFUNCTION(BlueprintPure, Category = "Shop Inventory")
     TArray<EFNIShopItem> GetPlayerInventory(int32 PlayerSlot) const;
 
-};
+    //uses lucky shield from player inventory and activates protection, returns false if player doesn't own one or have one active
+    UFUNCTION(BlueprintCallable, Category = "Shop Inventory|Lucky Shield")
+    bool ActivateLuckyShield(int32 PlayerSlot);
 
+    //Checks whether a player is currently protected by lucky shield
+    UFUNCTION(BlueprintPure, Category = "Shop Inventory|Lucky Shield")
+    bool HasActiveLuckyShield(int32 PlayerSlot) const;
+
+    //Removes active protection after blocking negative coin tile, returns true if shield was consumed
+    UFUNCTION(BlueprintCallable, Category = "Shop Inventory|Lucky Shield")
+    bool ConsumeLuckyShield(int32 PlayerSlot);
+};
