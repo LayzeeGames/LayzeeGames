@@ -1,42 +1,57 @@
 
 #include "MoRacemanager.h"
 #include "Engine/World.h"
+#include "GameFramework/Actor.h"
 
 UMoRacemanager::UMoRacemanager()
 {
     PrimaryComponentTick.bCanEverTick = false;
 }
 
+// Original slot-based winner registration
+
 bool UMoRacemanager::RegisterWinner(int32 PlayerSlot)
 {
-    // Prevent winning before the race starts
-    if (!HasRaceStarted)
+    if (!HasRaceStarted || HasWinner)
     {
         return false;
     }
 
-    // Stop multiple players from winning
-    if (HasWinner)
-    {
-        return false;
-    }
-
-    // Check that the player slot is valid
     if (PlayerSlot < 0 || PlayerSlot > 3)
     {
         return false;
     }
 
-    // Save the winner
     HasWinner = true;
     WinnerSlot = PlayerSlot;
 
     return true;
 }
 
+// Independent actor-based winner registration
+
+bool UMoRacemanager::RegisterRaceWinner(AActor* WinningActor)
+{
+    if (!HasRaceStarted || HasWinner)
+    {
+        return false;
+    }
+
+    if (!IsValid(WinningActor))
+    {
+        return false;
+    }
+
+    HasWinner = true;
+    WinnerActor = WinningActor;
+
+    return true;
+}
+
+// Countdown system
+
 void UMoRacemanager::StartCountdown()
 {
-    // Prevent the countdown from starting twice
     if (IsCountdownRunning || HasRaceStarted || !GetWorld())
     {
         return;
@@ -79,4 +94,3 @@ void UMoRacemanager::UpdateCountdown()
 
     OnCountdownUpdated.Broadcast(CountdownValue);
 }
-

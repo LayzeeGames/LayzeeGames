@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "CoreMinimal.h"
@@ -17,19 +16,28 @@ class FRIENDSNOTINCLUDED_API UMoRacemanager : public UActorComponent
     GENERATED_BODY()
 
 public:
+
     UMoRacemanager();
 
     // Winner system
+
     UPROPERTY(BlueprintReadOnly, Category="Race")
     bool HasWinner = false;
 
     UPROPERTY(BlueprintReadOnly, Category="Race")
     int32 WinnerSlot = -1;
 
+    UPROPERTY(BlueprintReadOnly, Category="Race")
+    AActor* WinnerActor = nullptr;
+
     UFUNCTION(BlueprintCallable, Category="Race")
     bool RegisterWinner(int32 PlayerSlot);
 
+    UFUNCTION(BlueprintCallable, Category="Race")
+    bool RegisterRaceWinner(AActor* WinningActor);
+
     // Countdown system
+
     UPROPERTY(BlueprintReadOnly, Category="Race")
     int32 CountdownValue = 3;
 
@@ -46,10 +54,10 @@ public:
     void StartCountdown();
 
 private:
+
     FTimerHandle CountdownTimerHandle;
 
     bool IsCountdownRunning = false;
 
     void UpdateCountdown();
 };
-
